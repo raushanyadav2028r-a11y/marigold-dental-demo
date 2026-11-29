@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #17473F;
+  --color-dark: #202B28;
+  --color-warm-white: #FAFAF7;
+  --color-surface: #FFFFFF;
+  --color-pale-sage: #EFF4F0;
+  --color-soft-neutral: #F2F0EB;
+  --color-muted-clay: #C77A57;
+  --color-border: #E5E8E3;
+  /* Header height offset for sticky nav anchor links */
+  --header-offset: 80px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Offset anchor scroll targets below the sticky header */
+    scroll-padding-top: var(--header-offset);
+    color: #202B28;
+    background-color: #FAFAF7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FAFAF7;
+    color: #202B28;
+    font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #17473F;
+    color: #FAFAF7;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.015em;
+  }
+
+  /* Ensure form inputs / selects inherit font smoothly */
+  input, select, textarea, button {
+    font-family: inherit;
+  }
+}
+
+/* Custom discreet scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAFAF7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D5DAD3;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B4BDB1;
+}
+
+.booking-select-value {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-block: 4.5rem calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  main :is(h1, h2, h3, blockquote) {
+    text-wrap: balance;
+  }
+
+  main p {
+    text-wrap: pretty;
+  }
+
+  footer {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  .mobile-contact-bar[data-form-visible="true"],
+  body:has(#section-menu) .mobile-contact-bar {
+    display: none;
+  }
+
+  /* Keep the native picker and let its closed value wrap on narrow screens. */
+  .booking-select {
+    display: grid;
+  }
+
+  .booking-select select,
+  .booking-select-value {
+    grid-area: 1 / 1;
+  }
+
+  .booking-select select {
+    appearance: none;
+    color: transparent;
+  }
+
+  .booking-select::after {
+    content: "";
+    grid-area: 1 / 1;
+    place-self: center end;
+    margin-right: 1rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .booking-select option {
+    color: var(--color-dark);
+  }
+
+  .booking-select-value {
+    display: block;
+    align-self: center;
+    z-index: 1;
+    pointer-events: none;
+    padding: 0.875rem 2rem 0.875rem 0.8125rem;
+    line-height: 1.5;
+  }
+}
