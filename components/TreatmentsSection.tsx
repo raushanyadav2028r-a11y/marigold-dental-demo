@@ -3,11 +3,12 @@
 import React, { useState, useEffect } from "react";
 import { siteConfig, ServiceItem } from "@/site.config";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
+import { motionEase, useReducedMotion, FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
 import { ArrowUpRight, Clock, ShieldCheck, ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function TreatmentsSection() {
+  const reducedMotion = useReducedMotion();
   const [activeHoverId, setActiveHoverId] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(siteConfig.services[0].id);
 
@@ -29,7 +30,7 @@ export function TreatmentsSection() {
   const handleSelectService = (serviceTitle: string) => {
     const bookSection = document.getElementById("book");
     if (bookSection) {
-      bookSection.scrollIntoView({ behavior: "smooth" });
+      bookSection.scrollIntoView();
       const selectElement = document.getElementById("service") as HTMLSelectElement | null;
       if (selectElement) {
         for (let i = 0; i < selectElement.options.length; i++) {
@@ -106,7 +107,7 @@ export function TreatmentsSection() {
                         }
                       }}
                       onClick={() => toggleExpand(service.id)}
-                      className="py-5 max-sm:py-4 lg:py-8 px-4 sm:px-6 lg:px-10 cursor-pointer flex flex-col md:flex-row md:items-center justify-between gap-4 max-sm:gap-3 select-none group"
+                      className="lift-card py-5 max-sm:py-4 lg:py-8 px-4 sm:px-6 lg:px-10 cursor-pointer flex flex-col md:flex-row md:items-center justify-between gap-4 max-sm:gap-3 select-none group"
                     >
                       {/* Left: Number + Title + Category + Tagline */}
                       <div className="flex items-start gap-3 lg:gap-8 flex-1">
@@ -162,13 +163,13 @@ export function TreatmentsSection() {
                     </div>
 
                     {/* Expanded Detailed Panel */}
-                    <AnimatePresence>
+                    <AnimatePresence initial={false}>
                       {isExpanded && (
                         <motion.div
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
                           exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                          transition={{ duration: reducedMotion ? 0 : 0.26, ease: motionEase }}
                           className="overflow-hidden"
                         >
                           <div className="px-2 sm:px-4 lg:px-12 pb-5 lg:pb-10 pt-2">

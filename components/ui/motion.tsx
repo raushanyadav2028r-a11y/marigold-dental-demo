@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useSyncExternalStore } from "react";
-import { motion, Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 
-const easeCustom = [0.21, 0.47, 0.32, 0.98];
+export const motionEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
@@ -13,11 +13,11 @@ function subscribeToMotionPreference(notify: () => void) {
   return () => query.removeEventListener("change", notify);
 }
 
-function useReducedMotion() {
+export function useReducedMotion() {
   return useSyncExternalStore(
     subscribeToMotionPreference,
     () => window.matchMedia(reducedMotionQuery).matches,
-    () => false
+    () => true
   );
 }
 
@@ -25,179 +25,49 @@ interface FadeInProps {
   children: React.ReactNode;
   delay?: number;
   duration?: number;
-  direction?: "up" | "down" | "left" | "right" | "none";
+  direction?: "up" | "none";
   className?: string;
 }
 
-export function FadeIn({
-  children,
-  delay = 0,
-  duration = 0.5,
-  direction = "up",
-  className = "",
-}: FadeInProps) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  const getOffset = () => {
-    switch (direction) {
-      case "up":
-        return { y: 20, x: 0 };
-      case "down":
-        return { y: -20, x: 0 };
-      case "left":
-        return { x: 20, y: 0 };
-      case "right":
-        return { x: -20, y: 0 };
-      default:
-        return { x: 0, y: 0 };
-    }
-  };
-
-  const offset = getOffset();
-
+// Keep the server-rendered resting state visible. Keyframes run only on entry.
+export function FadeIn({ children, delay = 0, duration = 0.4, direction = "up", className }: FadeInProps) {
+  const reduced = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, ...offset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{
-        duration,
-        delay,
-        ease: easeCustom,
-      }}
       className={className}
+      initial={false}
+      whileInView={reduced ? undefined : { opacity: [0.85, 1], y: [direction === "up" ? 6 : 0, 0] }}
+      viewport={{ once: true }}
+      transition={{ duration, delay, ease: motionEase }}
     >
       {children}
     </motion.div>
   );
 }
 
-interface StaggerProps {
+export function StaggerContainer({ children, staggerDelay = 0.04, className }: {
   children: React.ReactNode;
   staggerDelay?: number;
   className?: string;
-}
-
-export function StaggerContainer({
-  children,
-  staggerDelay = 0.08,
-  className = "",
-}: StaggerProps) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: staggerDelay,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
+}) {
+  const reduced = useReducedMotion();
   return (
     <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-40px" }}
       className={className}
+      initial={false}
+      whileInView={reduced ? undefined : "show"}
+      viewport={{ once: true }}
+      variants={{ show: { transition: { staggerChildren: Math.min(staggerDelay, 0.045) } } }}
     >
       {children}
     </motion.div>
   );
 }
 
-export function StaggerItem({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  const shouldReduceMotion = useReducedMotion();
+const itemVariants: Variants = {
+  show: { opacity: [0.85, 1], y: [5, 0], transition: { duration: 0.32, ease: motionEase } },
+};
 
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 16 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.45,
-        ease: easeCustom,
-      },
-    },
-  };
-
-  return (
-    <motion.div variants={itemVariants} className={className}>
-      {children}
-    </motion.div>
-  );
-}
-
-export function WordReveal({
-  text,
-  className = "",
-  highlightWord,
-  highlightClass = "italic text-brand-green",
-}: {
-  text: string;
-  className?: string;
-  highlightWord?: string;
-  highlightClass?: string;
-}) {
-  const shouldReduceMotion = useReducedMotion();
-  const words = text.split(" ");
-
-  if (shouldReduceMotion) {
-    return (
-      <span className={className}>
-        {words.map((w, i) => (
-          <span
-            key={i}
-            className={highlightWord && w.toLowerCase().includes(highlightWord.toLowerCase()) ? highlightClass : ""}
-          >
-            {w}{" "}
-          </span>
-        ))}
-      </span>
-    );
-  }
-
-  return (
-    <span className={className}>
-      {words.map((word, i) => {
-        const isHighlight = highlightWord && word.toLowerCase().includes(highlightWord.toLowerCase());
-        return (
-          <motion.span
-            key={i}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.4,
-              delay: 0.15 + i * 0.04,
-              ease: easeCustom,
-            }}
-            className={`inline-block mr-[0.25em] ${isHighlight ? highlightClass : ""}`}
-          >
-            {word}{i < words.length - 1 ? " " : ""}
-          </motion.span>
-        );
-      })}
-    </span>
-  );
+export function StaggerItem({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <motion.div className={className} variants={itemVariants}>{children}</motion.div>;
 }

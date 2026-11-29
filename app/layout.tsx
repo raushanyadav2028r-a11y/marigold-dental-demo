@@ -66,7 +66,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${dmSerif.variable} ${manrope.variable} scroll-smooth`}>
+    <html lang="en" className={`${dmSerif.variable} ${manrope.variable}`}>
       <head>
         <script
           type="application/ld+json"

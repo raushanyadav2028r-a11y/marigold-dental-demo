@@ -88,7 +88,7 @@ export function AppointmentBooking() {
         {/* Asymmetrical Grid: Appointment Form (7 cols) + Clinic Info & Map (5 cols) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Booking Form */}
-          <div className="lg:col-span-7 bg-brand-warm-white p-4 sm:p-6 lg:p-12 rounded-3xl border border-brand-border shadow-elevated">
+          <FadeIn className="lg:col-span-7 bg-brand-warm-white p-4 sm:p-6 lg:p-12 rounded-3xl border border-brand-border shadow-elevated">
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between pb-6 mb-8 border-b border-brand-border">
               <div>
                 <h3 className="font-serif text-2xl text-brand-green font-normal">
@@ -255,7 +255,7 @@ export function AppointmentBooking() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 bg-brand-green hover:bg-brand-green-hover text-white text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-xl shadow-elevated transition-all focus:outline-none focus:ring-2 focus:ring-brand-green/40 cursor-pointer disabled:opacity-70 text-center"
+                  className="booking-action w-full inline-flex items-center justify-center gap-2 py-4 px-6 bg-brand-green hover:bg-brand-green-hover text-white text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-xl shadow-elevated transition-all focus:outline-none focus:ring-2 focus:ring-brand-green/40 cursor-pointer disabled:opacity-70 text-center"
                 >
                   <span>Request Appointment</span>
                   <ArrowRight className="w-4 h-4" />
@@ -263,7 +263,7 @@ export function AppointmentBooking() {
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 bg-white hover:bg-brand-sage border border-brand-border text-brand-green text-xs sm:text-sm font-semibold tracking-wide rounded-xl shadow-xs transition-colors cursor-pointer text-center"
+                  className="booking-action w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 bg-white hover:bg-brand-sage border border-brand-border text-brand-green text-xs sm:text-sm font-semibold tracking-wide rounded-xl shadow-xs transition-colors cursor-pointer text-center"
                 >
                   <MessageSquare className="w-4 h-4 text-brand-green" strokeWidth={2} />
                   <span>Continue on WhatsApp</span>
@@ -288,7 +288,7 @@ export function AppointmentBooking() {
                 </div>
               </div>
             </form>
-          </div>
+          </FadeIn>
 
           {/* Right Column: Clinic Phone, WhatsApp, Full Address, Opening Hours, Landmark, Map & Directions */}
           <div className="lg:col-span-5 space-y-6">

@@ -1,15 +1,14 @@
 "use client";
 
-import React, { useState, useRef, useCallback, useEffect } from "react";
+import React, { useState, useRef, useCallback } from "react";
 import { siteConfig } from "@/site.config";
-import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
-import { Star, CheckCircle2, ArrowRight, Sparkles, Quote } from "lucide-react";
+import Image from "next/image";
+import { FadeIn } from "@/components/ui/motion";
+import { Star, ArrowRight, Sparkles, Quote } from "lucide-react";
 
 export function TrustAndGallery() {
   const [selectedCaseIndex, setSelectedCaseIndex] = useState(0);
   const [sliderPosition, setSliderPosition] = useState(50);
-  const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const activeCase = siteConfig.smileCases[selectedCaseIndex];
@@ -22,21 +21,6 @@ export function TrustAndGallery() {
     const x = clientX - rect.left;
     const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
     setSliderPosition(percentage);
-  }, []);
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    handleMove(e.touches[0].clientX);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-    handleMove(e.clientX);
-  };
-
-  useEffect(() => {
-    const handleMouseUp = () => setIsDragging(false);
-    window.addEventListener("mouseup", handleMouseUp);
-    return () => window.removeEventListener("mouseup", handleMouseUp);
   }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -101,7 +85,7 @@ export function TrustAndGallery() {
           {/* Asymmetrical Editorial Review Composition */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Featured Primary Editorial Review (7 cols) */}
-            <div className="lg:col-span-7 p-5 sm:p-7 lg:p-12 rounded-3xl bg-white border border-brand-border shadow-xs flex flex-col justify-between relative overflow-hidden">
+            <FadeIn className="lift-card lg:col-span-7 p-5 sm:p-7 lg:p-12 rounded-3xl bg-white border border-brand-border shadow-xs flex flex-col justify-between relative overflow-hidden">
               <Quote className="w-16 h-16 text-brand-green/10 absolute -top-2 right-6 pointer-events-none" />
 
               <div className="space-y-6">
@@ -132,14 +116,14 @@ export function TrustAndGallery() {
 
                 <span className="text-[11px] text-brand-muted/70">{primaryReview.date}</span>
               </div>
-            </div>
+            </FadeIn>
 
             {/* Two Secondary Verified Reviews (5 cols) */}
             <div className="lg:col-span-5 flex flex-col gap-6 justify-between">
               {secondaryReviews.map((rev) => (
-                <div
+                <FadeIn
                   key={rev.id}
-                  className="p-5 lg:p-7 rounded-3xl bg-white border border-brand-border shadow-xs flex flex-col justify-between flex-1"
+                  className="lift-card p-5 lg:p-7 rounded-3xl bg-white border border-brand-border shadow-xs flex flex-col justify-between flex-1"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3.5">
@@ -162,7 +146,7 @@ export function TrustAndGallery() {
                     <span className="font-semibold text-brand-ink">{rev.name} · {rev.roleOrLocation}</span>
                     <span className="text-brand-muted">{rev.date}</span>
                   </div>
-                </div>
+                </FadeIn>
               ))}
             </div>
           </div>
@@ -178,10 +162,10 @@ export function TrustAndGallery() {
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-brand-clay font-bold mb-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Illustrative Clinical Outcomes</span>
+                  <span>Before &amp; after</span>
                 </div>
                 <h3 className="font-serif text-2xl sm:text-3xl text-brand-green font-normal">
-                  Natural-looking treatment results.
+                  Illustrative smile gallery.
                 </h3>
               </div>
 
@@ -195,7 +179,7 @@ export function TrustAndGallery() {
                       setSelectedCaseIndex(idx);
                       setSliderPosition(50);
                     }}
-                    className={`max-lg:min-h-11 px-4 py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
+                    className={`max-lg:min-h-11 px-4 py-2 text-xs font-semibold rounded-xl transition-colors duration-200 cursor-pointer ${
                       selectedCaseIndex === idx
                         ? "bg-brand-green text-white shadow-xs"
                         : "bg-white text-brand-ink hover:bg-brand-sage border border-brand-border"
@@ -215,47 +199,56 @@ export function TrustAndGallery() {
               <div
                 ref={containerRef}
                 role="slider"
-                aria-label="Before and after clinical comparison slider"
+                aria-label="Illustrative before and after comparison"
+                aria-describedby="shared-photo-note"
                 aria-valuenow={Math.round(sliderPosition)}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 tabIndex={0}
                 onKeyDown={handleKeyDown}
-                onMouseDown={(e) => {
-                  setIsDragging(true);
-                  handleMove(e.clientX);
+                onPointerDown={(event) => {
+                  if (!event.isPrimary || event.button !== 0) return;
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                  handleMove(event.clientX);
                 }}
-                onMouseMove={handleMouseMove}
-                onTouchMove={handleTouchMove}
-                onTouchStart={(e) => handleMove(e.touches[0].clientX)}
-                className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-brand-border select-none touch-pan-y shadow-elevated cursor-ew-resize bg-brand-sage focus:outline-none focus:ring-2 focus:ring-brand-green/40"
+                onPointerMove={(event) => {
+                  if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+                    handleMove(event.clientX);
+                  }
+                }}
+                className="relative aspect-[3/2] rounded-2xl overflow-hidden border border-brand-border select-none touch-pan-y shadow-elevated cursor-ew-resize bg-brand-sage focus:outline-none focus:ring-2 focus:ring-brand-green/40"
               >
                 {/* After Image */}
                 <div className="absolute inset-0">
-                  <ImageWithFallback
+                  <Image
                     src={activeCase.afterImage}
-                    alt={`After treatment simulation: ${activeCase.title}`}
+                    alt="Shared illustrative After reference for all three examples"
                     fill
-                    sizes="(max-width: 768px) 100vw, 750px"
-                    className="object-cover"
+                    unoptimized
+                    draggable={false}
+                    className="object-contain"
+                    onLoad={(event) => event.currentTarget.classList.add("photo-ready")}
                   />
                   <span className="absolute bottom-4 right-4 bg-brand-green/95 text-white text-[11px] uppercase tracking-wider font-semibold px-3 py-1 rounded-md backdrop-blur-sm pointer-events-none shadow-xs">
-                    After
+                    After reference
                   </span>
                 </div>
 
                 {/* Before Image with Clip */}
                 <div
-                  className="absolute inset-0 overflow-hidden"
+                  className="absolute inset-0 overflow-hidden bg-brand-sage"
                   style={{ clipPath: "inset(0 " + (100 - sliderPosition) + "% 0 0)" }}
                 >
                   <div className="relative h-full">
-                    <ImageWithFallback
+                    <Image
+                      key={activeCase.id}
                       src={activeCase.beforeImage}
-                      alt={`Before treatment baseline: ${activeCase.title}`}
+                      alt={activeCase.notes}
                       fill
-                      sizes="(max-width: 768px) 100vw, 750px"
-                      className="object-cover"
+                      unoptimized
+                      draggable={false}
+                      className="object-contain"
+                      onLoad={(event) => event.currentTarget.classList.add("photo-ready")}
                     />
                     <span className="absolute bottom-4 left-4 bg-black/75 text-white text-[11px] uppercase tracking-wider font-semibold px-3 py-1 rounded-md backdrop-blur-sm pointer-events-none shadow-xs">
                       Before
@@ -275,7 +268,7 @@ export function TrustAndGallery() {
               </div>
 
               <p className="text-[11px] text-brand-muted mt-3 text-center">
-                Drag slider or use arrow keys to inspect tooth proportions &amp; shade calibration
+                Drag the divider or use the left and right arrow keys to compare the photographs.
               </p>
             </div>
 
@@ -283,7 +276,7 @@ export function TrustAndGallery() {
             <div className="lg:col-span-5 space-y-5">
               <div>
                 <span className="text-xs uppercase tracking-widest text-brand-clay font-bold block mb-1">
-                  {activeCase.tag} Case Study
+                  {activeCase.tag} Example
                 </span>
                 <h4 className="font-serif text-2xl sm:text-3xl text-brand-green font-normal">
                   {activeCase.title}
@@ -294,22 +287,10 @@ export function TrustAndGallery() {
                 {activeCase.notes}
               </p>
 
-              <div className="space-y-2.5 p-5 rounded-2xl bg-white border border-brand-border text-xs">
-                <div className="flex items-center justify-between gap-3 py-1 border-b border-brand-border/60">
-                  <span className="text-brand-muted font-medium">Procedure:</span>
-                  <span className="font-semibold text-brand-ink text-right max-w-[65%]">
-                    {activeCase.treatment}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-3 py-1 border-b border-brand-border/60">
-                  <span className="text-brand-muted font-medium">Turnaround:</span>
-                  <span className="font-semibold text-brand-ink">{activeCase.duration}</span>
-                </div>
-                <div className="flex items-center justify-between gap-3 py-1">
-                  <span className="text-brand-muted font-medium">Clinical Visits:</span>
-                  <span className="font-semibold text-brand-ink">{activeCase.sittings}</span>
-                </div>
-              </div>
+              <p id="shared-photo-note" className="rounded-2xl border border-brand-border bg-white p-5 text-sm leading-relaxed text-brand-muted">
+                All three examples use the same After photo as a visual reference.
+                Each Before photo shows a separate example. Individual treatment outcomes are unverified.
+              </p>
 
               <div className="pt-2">
                 <a

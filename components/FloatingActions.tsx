@@ -33,7 +33,7 @@ export function FloatingActions() {
         {/* Subtle Tooltip */}
         {showTooltip && (
           <div className="bg-white/95 backdrop-blur-md border border-brand-border py-2 px-3.5 rounded-lg shadow-elevated text-xs text-brand-ink flex items-center gap-2 animate-in fade-in slide-in-from-right-2 duration-300">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
             <span>Chat with Dr. Ananya&apos;s studio</span>
             <button
               onClick={() => setShowTooltip(false)}

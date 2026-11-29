@@ -3,9 +3,8 @@
 import React from "react";
 import { siteConfig } from "@/site.config";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
-import { WordReveal, FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
 import { MessageSquare, Phone, MapPin, CheckCircle2, Star, ArrowUpRight, Sparkles, ShieldCheck } from "lucide-react";
-import { motion } from "framer-motion";
 
 export function Hero() {
   const whatsappUrl = `https://wa.me/${siteConfig.clinic.contact.whatsappNumber}?text=${encodeURIComponent(
@@ -23,28 +22,21 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
           {/* Left Column: Expressive Typography, Hierarchy & Direct Actions (7 cols) */}
           <div className="lg:col-span-7 flex flex-col justify-center">
-            {/* Top Pill with subtle pulse indicator */}
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
+            {/* Clinic location */}
+            <div
               className="inline-flex items-center gap-2.5 self-start py-1.5 px-4 mb-8 rounded-full bg-brand-sage text-brand-green border border-brand-border text-xs tracking-wider uppercase font-semibold shadow-xs"
             >
-              <span className="w-2 h-2 rounded-full bg-brand-clay animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-brand-clay" />
               <span>MARIGOLD DENTAL STUDIO · BODAKDEV, AHMEDABAD</span>
-            </motion.div>
+            </div>
 
             {/* Dribbble-level Expressive Headline */}
-            <h1 className="font-serif text-4xl sm:text-6xl lg:text-[4.6rem] xl:text-[5.2rem] leading-[1.04] tracking-tight text-brand-green mb-8 font-normal">
-              <WordReveal
-                text="Your smile deserves thoughtful care."
-                highlightWord="thoughtful"
-                highlightClass="italic font-normal text-brand-green underline decoration-brand-clay/40 decoration-wavy decoration-1 underline-offset-8"
-              />
+            <h1 className="intro-heading font-serif text-4xl sm:text-6xl lg:text-[4.6rem] xl:text-[5.2rem] leading-[1.04] tracking-tight text-brand-green mb-8 font-normal">
+              Your smile deserves <span className="italic font-normal text-brand-green underline decoration-brand-clay/40 decoration-wavy decoration-1 underline-offset-8">thoughtful</span> care.
             </h1>
 
             {/* Subheading with generous line-height */}
-            <FadeIn delay={0.25} duration={0.5}>
+            <FadeIn delay={0.04} duration={0.5}>
               <p className="text-base sm:text-lg lg:text-[1.18rem] text-brand-ink/80 leading-relaxed max-w-2xl mb-10 font-normal">
                 Modern dentistry, personalised guidance, and a more comfortable approach to your dental health led by Prosthodontist &amp; Implantologist Dr. Ananya Mehta.
               </p>
@@ -69,7 +61,7 @@ export function Hero() {
                   rel="noopener noreferrer"
                   className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-white hover:bg-brand-sage border border-brand-border text-brand-green text-xs sm:text-sm font-semibold tracking-wide rounded-xl transition-colors duration-200 text-center shadow-xs cursor-pointer active:scale-98"
                 >
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   <MessageSquare className="w-4 h-4 text-brand-green" strokeWidth={2} />
                   <span>WhatsApp Us</span>
                 </a>
@@ -77,7 +69,7 @@ export function Hero() {
             </StaggerContainer>
 
             {/* Social Trust & Location Metadata Strip */}
-            <FadeIn delay={0.4} duration={0.5}>
+            <FadeIn delay={0.08} duration={0.5}>
               <div className="flex flex-wrap items-center gap-5 max-sm:gap-x-4 max-sm:gap-y-1 pt-6 border-t border-brand-border text-xs text-brand-muted">
                 <div className="flex items-center gap-1.5 text-brand-ink font-medium">
                   <div className="flex text-amber-500">
@@ -107,10 +99,7 @@ export function Hero() {
 
           {/* Right Column: Architectural Image Composition (5 cols) */}
           <div className="lg:col-span-5 relative">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            <div
               className="relative mx-auto max-w-md lg:max-w-none"
             >
               {/* Main Photo Frame with Sculptural Rounded Geometry */}
@@ -121,7 +110,7 @@ export function Hero() {
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 550px"
-                  className="object-cover object-center scale-[1.02] hover:scale-100 transition-transform duration-700"
+                  className="object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-green/30 via-transparent to-transparent pointer-events-none" />
               </div>
@@ -133,10 +122,7 @@ export function Hero() {
               </div>
 
               {/* Bottom Floating Trust Card */}
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.45 }}
+              <div
                 className="relative -mt-5 mx-3 lg:mx-0 lg:absolute lg:-bottom-6 lg:-left-8 bg-white/95 backdrop-blur-md border border-brand-border p-4 sm:p-5 rounded-2xl shadow-elevated max-w-[290px]"
               >
                 <div className="flex items-start gap-3">
@@ -156,13 +142,13 @@ export function Hero() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Clean Architectural Trust Strip Below Hero */}
-        <FadeIn delay={0.45} duration={0.6}>
+        <FadeIn delay={0.1} duration={0.6}>
           <div className="mt-9 lg:mt-20 pt-8 border-t border-brand-border grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {siteConfig.trustRow.map((item, index) => (
               <div

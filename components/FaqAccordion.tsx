@@ -2,11 +2,12 @@
 
 import React, { useState } from "react";
 import { siteConfig } from "@/site.config";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
-import { Plus, Minus, MessageSquare, ArrowRight } from "lucide-react";
+import { motionEase, useReducedMotion, FadeIn } from "@/components/ui/motion";
+import { Plus, MessageSquare } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function FaqAccordion() {
+  const reducedMotion = useReducedMotion();
   const [openIds, setOpenIds] = useState<string[]>([siteConfig.faqs[0].id]);
 
   const toggleFaq = (id: string) => {
@@ -43,7 +44,7 @@ export function FaqAccordion() {
             return (
               <div
                 key={faq.id}
-                className={`rounded-xl border transition-all duration-200 overflow-hidden ${
+                className={`rounded-xl border transition-colors duration-200 overflow-hidden ${
                   isOpen
                     ? "bg-white border-brand-green/40 shadow-xs"
                     : "bg-white/70 border-brand-border hover:border-brand-green/30"
@@ -68,11 +69,7 @@ export function FaqAccordion() {
                     </div>
 
                     <div className="w-7 h-7 rounded-full bg-brand-sage flex items-center justify-center shrink-0 text-brand-green transition-transform duration-200">
-                      {isOpen ? (
-                        <Minus className="w-4 h-4" strokeWidth={2} />
-                      ) : (
-                        <Plus className="w-4 h-4" strokeWidth={2} />
-                      )}
+                      <Plus aria-hidden="true" className={`faq-icon w-4 h-4 ${isOpen ? "is-open" : ""}`} strokeWidth={2} />
                     </div>
                   </button>
                 </h3>
@@ -86,7 +83,7 @@ export function FaqAccordion() {
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: reducedMotion ? 0 : 0.26, ease: motionEase }}
                     >
                       <div className="px-4 sm:px-6 lg:px-8 pb-5 lg:pb-6 pt-2 text-base text-brand-ink/80 leading-relaxed font-normal border-t border-brand-border/60">
                         <p className="max-w-3xl">{faq.answer}</p>

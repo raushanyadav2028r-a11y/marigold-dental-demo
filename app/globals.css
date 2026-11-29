@@ -90,7 +90,7 @@
   }
 
   .mobile-contact-bar[data-form-visible="true"],
-  body:has(#section-menu) .mobile-contact-bar {
+  body:has(#section-menu[data-open="true"]) .mobile-contact-bar {
     display: none;
   }
 
@@ -134,5 +134,53 @@
     pointer-events: none;
     padding: 0.875rem 2rem 0.875rem 0.8125rem;
     line-height: 1.5;
+  }
+}
+
+#section-menu {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 180ms ease-out, transform 180ms ease-out, visibility 0s linear 180ms;
+}
+
+#section-menu[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-heading, .panel-entry, .photo-ready {
+    animation: soft-entry 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes soft-entry {
+    from { opacity: 0.78; }
+    to { opacity: 1; }
+  }
+
+  .booking-action:active { scale: 0.99; }
+  .booking-action { transition: background-color 180ms, scale 180ms; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lift-card { transition: translate 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .lift-card:hover { translate: 0 -2px; }
+}
+
+.faq-icon path:last-child { transition: opacity 180ms; }
+.faq-icon.is-open path:last-child { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
   }
 }

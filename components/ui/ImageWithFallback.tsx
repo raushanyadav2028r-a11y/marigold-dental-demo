@@ -17,30 +17,17 @@ export function ImageWithFallback({
   ...rest
 }: ImageWithFallbackProps) {
   const [error, setError] = useState(false);
-  const [loading, setLoading] = useState(true);
 
   return (
     <div className="relative w-full h-full bg-brand-sand/60 overflow-hidden">
-      {/* Skeleton / Ambient Shimmer while loading */}
-      {loading && (
-        <div className="absolute inset-0 bg-brand-sand animate-pulse flex items-center justify-center">
-          <span className="text-[10px] uppercase tracking-widest text-brand-muted/40 font-medium">
-            Loading imagery...
-          </span>
-        </div>
-      )}
-
       <Image
         {...rest}
         src={error ? fallbackSrc : src}
         alt={alt}
-        className={`${className || ""} transition-opacity duration-500 ${
-          loading ? "opacity-0" : "opacity-100"
-        }`}
-        onLoad={() => setLoading(false)}
+        className={className}
+        onLoad={(event) => event.currentTarget.classList.add("photo-ready")}
         onError={() => {
           setError(true);
-          setLoading(false);
         }}
       />
 

@@ -16,7 +16,6 @@ import {
   ChevronRight,
   Check,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 
 export function ProblemSelector() {
   const [activeConcernIndex, setActiveConcernIndex] = useState(0);
@@ -108,7 +107,7 @@ export function ProblemSelector() {
   const handleBookForConcern = (targetService: string) => {
     const bookSection = document.getElementById("book");
     if (bookSection) {
-      bookSection.scrollIntoView({ behavior: "smooth" });
+      bookSection.scrollIntoView();
       const selectElement = document.getElementById("service") as HTMLSelectElement | null;
       if (selectElement) {
         for (let i = 0; i < selectElement.options.length; i++) {
@@ -134,11 +133,11 @@ export function ProblemSelector() {
     if (service) {
       const el = document.getElementById(`treatment-${service.id}`);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
+        el.scrollIntoView();
         window.dispatchEvent(new CustomEvent("expand-treatment", { detail: { id: service.id } }));
       } else {
         const section = document.getElementById("treatments");
-        if (section) section.scrollIntoView({ behavior: "smooth" });
+        if (section) section.scrollIntoView();
       }
     }
   };
@@ -179,7 +178,7 @@ export function ProblemSelector() {
                   type="button"
                   aria-pressed={activeConcernIndex === idx}
                   onClick={() => setActiveConcernIndex(idx)}
-                  className={`w-full group p-4 sm:p-5 rounded-xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-green/30 relative overflow-hidden ${
+                  className={`w-full group p-4 sm:p-5 rounded-xl border text-left transition-colors duration-200 flex items-center justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-green/30 relative overflow-hidden ${
                     isSelected
                       ? "bg-brand-sage border-brand-green shadow-xs"
                       : "bg-brand-warm-white hover:bg-brand-sage/40 border-brand-border hover:border-brand-green/30"
@@ -235,91 +234,85 @@ export function ProblemSelector() {
 
           {/* Right Column: Dynamic Interactive Clinical Focus Board (7 cols) */}
           <div className="lg:col-span-7">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeProblem.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="p-4 sm:p-6 lg:p-10 rounded-2xl bg-brand-warm-white border border-brand-border shadow-elevated relative overflow-hidden"
-              >
-                {/* Header Strip with Category & Fee */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b border-brand-border">
-                  <div>
-                    <span className="text-xs font-semibold uppercase tracking-widest text-brand-clay block mb-1">
-                      {currentDetails.category}
-                    </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl text-brand-green font-normal">
-                      {activeProblem.label}
-                    </h3>
-                  </div>
-
-                  <div className="text-right">
-                    <span className="text-[10px] uppercase tracking-wider text-brand-muted block font-medium">
-                      Baseline Guideline
-                    </span>
-                    <span className="text-sm font-serif font-semibold text-brand-green bg-brand-sage px-3 py-1 rounded-full border border-brand-green/20 inline-block mt-0.5">
-                      {currentDetails.baselineFee}
-                    </span>
-                  </div>
+            <div
+              key={activeProblem.id}
+              className="panel-entry p-4 sm:p-6 lg:p-10 rounded-2xl bg-brand-warm-white border border-brand-border shadow-elevated relative overflow-hidden"
+            >
+              {/* Header Strip with Category & Fee */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b border-brand-border">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-widest text-brand-clay block mb-1">
+                    {currentDetails.category}
+                  </span>
+                  <h3 className="font-serif text-2xl sm:text-3xl text-brand-green font-normal">
+                    {activeProblem.label}
+                  </h3>
                 </div>
 
-                {/* Concise Clinical Approach Statement */}
-                <div className="mb-7">
-                  <h4 className="text-xs uppercase tracking-wider text-brand-green font-bold mb-2.5">
-                    Our Tooth-Preserving Clinical Approach
-                  </h4>
-                  <p className="text-base text-brand-ink/90 leading-relaxed font-normal">
-                    {currentDetails.clinicalApproach}
+                <div className="text-right">
+                  <span className="text-[10px] uppercase tracking-wider text-brand-muted block font-medium">
+                    Baseline Guideline
+                  </span>
+                  <span className="text-sm font-serif font-semibold text-brand-green bg-brand-sage px-3 py-1 rounded-full border border-brand-green/20 inline-block mt-0.5">
+                    {currentDetails.baselineFee}
+                  </span>
+                </div>
+              </div>
+
+              {/* Concise Clinical Approach Statement */}
+              <div className="mb-7">
+                <h4 className="text-xs uppercase tracking-wider text-brand-green font-bold mb-2.5">
+                  Our Tooth-Preserving Clinical Approach
+                </h4>
+                <p className="text-base text-brand-ink/90 leading-relaxed font-normal">
+                  {currentDetails.clinicalApproach}
+                </p>
+              </div>
+
+              {/* Diagnostic Specifications Strip */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 lg:p-5 rounded-xl bg-white border border-brand-border text-xs mb-8">
+                <div className="space-y-1">
+                  <span className="text-brand-muted font-medium block">Diagnostic Protocol:</span>
+                  <p className="font-semibold text-brand-ink flex items-center gap-1.5">
+                    <FileText className="w-3.5 h-3.5 text-brand-green shrink-0" />
+                    <span>{currentDetails.diagnosticScope}</span>
                   </p>
                 </div>
 
-                {/* Diagnostic Specifications Strip */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 lg:p-5 rounded-xl bg-white border border-brand-border text-xs mb-8">
-                  <div className="space-y-1">
-                    <span className="text-brand-muted font-medium block">Diagnostic Protocol:</span>
-                    <p className="font-semibold text-brand-ink flex items-center gap-1.5">
-                      <FileText className="w-3.5 h-3.5 text-brand-green shrink-0" />
-                      <span>{currentDetails.diagnosticScope}</span>
-                    </p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <span className="text-brand-muted font-medium block">Session Commitment:</span>
-                    <p className="font-semibold text-brand-ink flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-brand-green shrink-0" />
-                      <span>{currentDetails.typicalDuration}</span>
-                    </p>
-                  </div>
+                <div className="space-y-1">
+                  <span className="text-brand-muted font-medium block">Session Commitment:</span>
+                  <p className="font-semibold text-brand-ink flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-brand-green shrink-0" />
+                    <span>{currentDetails.typicalDuration}</span>
+                  </p>
                 </div>
+              </div>
 
-                {/* High-Visibility Appointment Actions */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => handleBookForConcern(activeProblem.targetService)}
-                    className="flex-1 inline-flex items-center justify-center gap-2 py-4 px-6 bg-brand-green hover:bg-brand-green-hover text-white text-xs uppercase tracking-wider font-semibold rounded-xl shadow-xs transition-colors cursor-pointer text-center"
-                  >
-                    <span>Request Appointment for This Concern</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+              {/* High-Visibility Appointment Actions */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => handleBookForConcern(activeProblem.targetService)}
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-4 px-6 bg-brand-green hover:bg-brand-green-hover text-white text-xs uppercase tracking-wider font-semibold rounded-xl shadow-xs transition-colors cursor-pointer text-center"
+                >
+                  <span>Request Appointment for This Concern</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
 
-                  <button
-                    type="button"
-                    onClick={() => handleViewTreatmentSpecs(activeProblem.targetService)}
-                    className="inline-flex items-center justify-center gap-1.5 py-4 px-5 bg-white hover:bg-brand-sage border border-brand-border text-brand-green text-xs font-semibold rounded-xl transition-colors cursor-pointer text-center"
-                  >
-                    <span>View Full Specs ↓</span>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => handleViewTreatmentSpecs(activeProblem.targetService)}
+                  className="inline-flex items-center justify-center gap-1.5 py-4 px-5 bg-white hover:bg-brand-sage border border-brand-border text-brand-green text-xs font-semibold rounded-xl transition-colors cursor-pointer text-center"
+                >
+                  <span>View Full Specs ↓</span>
+                </button>
+              </div>
 
-                {/* Honest Medical Guidance Note */}
-                <p className="text-[11px] text-brand-muted mt-5 text-center font-normal">
-                  Notice: Every smile is unique. Comprehensive treatment plans are determined strictly in person with Dr. Ananya Mehta following your 3D digital scan.
-                </p>
-              </motion.div>
-            </AnimatePresence>
+              {/* Honest Medical Guidance Note */}
+              <p className="text-[11px] text-brand-muted mt-5 text-center font-normal">
+                Notice: Every smile is unique. Comprehensive treatment plans are determined strictly in person with Dr. Ananya Mehta following your 3D digital scan.
+              </p>
+            </div>
           </div>
         </div>
       </div>

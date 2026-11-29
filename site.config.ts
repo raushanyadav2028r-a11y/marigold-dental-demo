@@ -67,6 +67,8 @@ export interface FaqItem {
   category: string;
 }
 
+const sharedSmileReference = "/images/before-after/teeth-cleaning-after.webp";
+
 export const siteConfig = {
   // 1. BRAND & CLINIC IDENTITY
   clinic: {
@@ -316,43 +318,40 @@ export const siteConfig = {
     },
   ],
 
-  // 9. SECTION 07 — SMILE GALLERY (Illustrative Demo Cases)
+  // 9. SECTION 07 — SMILE GALLERY
   smileCases: [
     {
-      id: "case-diastema",
-      title: "Midline Gap Closure & Enamel Reshaping",
-      tag: "Smile Design",
-      patientProfile: "31-year-old professional",
-      treatment: "4 minimal-prep ceramic porcelain veneers (E-max)",
-      duration: "8 days turnaround",
-      sittings: "2 appointments",
-      notes: "Closed front spacing while preserving 95% of natural virgin enamel. Color calibrated to natural tooth shade with authentic incisal translucency.",
-      beforeImage: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
-      afterImage: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80",
+      id: "teeth-cleaning",
+      tag: "Teeth Cleaning",
+      title: "Tooth shade",
+      notes: "The Before photograph shows the natural shade of the front teeth.",
+      treatment: "Teeth Cleaning",
+      duration: "Unconfirmed",
+      sittings: "Unconfirmed",
+      beforeImage: "/images/before-after/teeth-cleaning-before.webp",
+      afterImage: sharedSmileReference,
     },
     {
-      id: "case-implant",
-      title: "Single Anterior Tooth Replacement",
-      tag: "Tooth Replacement",
-      patientProfile: "42-year-old executive",
-      treatment: "Straumann Swiss implant with monolithic zirconia crown",
-      duration: "3 months osseointegration",
-      sittings: "3 visits",
-      notes: "Flapless computer-guided implant placement following traumatic tooth loss. Replicates natural gum contours and chewing function.",
-      beforeImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
-      afterImage: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+      id: "dental-implant",
+      tag: "Dental Implant",
+      title: "A gap in the front teeth",
+      notes: "The Before photograph shows a space in the upper front row.",
+      treatment: "Dental Implant",
+      duration: "Unconfirmed",
+      sittings: "Unconfirmed",
+      beforeImage: "/images/before-after/dental-implant-before.webp",
+      afterImage: sharedSmileReference,
     },
     {
-      id: "case-aligners",
-      title: "Lower Anterior Crowding Correction",
-      tag: "Dental Restorations",
-      patientProfile: "27-year-old engineer",
-      treatment: "Digital clear aligner course (22 aligner stages)",
-      duration: "7 months",
-      sittings: "Bi-monthly 15-min checks",
-      notes: "Resolved lower anterior crowding without tooth extractions, establishing smooth dental arches and effortless daily flossing.",
-      beforeImage: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
-      afterImage: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+      id: "fmr",
+      tag: "Full Mouth",
+      title: "Multiple missing or worn teeth",
+      notes: "The Before photograph shows gaps and uneven tooth edges across both rows.",
+      treatment: "Full Mouth",
+      duration: "Unconfirmed",
+      sittings: "Unconfirmed",
+      beforeImage: "/images/before-after/fmr-before.webp",
+      afterImage: sharedSmileReference,
     },
   ],
 
